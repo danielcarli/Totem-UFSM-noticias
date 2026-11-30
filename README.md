@@ -4,7 +4,7 @@
 
 **Painel de notícias para TVs e totens da Universidade Federal de Santa Maria**
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-1.9.6-0b5394)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-1.10.0-0b5394)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-e7640a)
 ![Plataformas](https://img.shields.io/badge/plataformas-Windows%20%7C%20Linux-1ab2af)
 ![Electron](https://img.shields.io/badge/Electron-45-47848f)
@@ -97,7 +97,7 @@ inteira, com textos e QR code maiores ("Leia no celular").
 
 **Identidade institucional.** A marca da UFSM fica no topo; a Coordenadoria de Comunicação e a
 Agência de Notícias, que desenvolve o painel, assinam no rodapé, com a hora da última atualização
-e, bem discreta embaixo dela, a versão do painel (ex.: `v1.9.6`) — útil para saber se uma TV já
+e, bem discreta embaixo dela, a versão do painel (ex.: `v1.10.0`) — útil para saber se uma TV já
 recebeu a atualização.
 Abaixo do título de cada matéria aparece o **site de onde ela vem**: o portal da UFSM é formado por
 muitos subsites (pró-reitorias, centros, cursos), e as matérias da página principal são da
@@ -125,6 +125,8 @@ Agência — nelas aparece "Agência de Notícias UFSM - Portal Institucional".
 - **Cardápio do RU.** A cada 7 notícias entra um card com a refeição do momento (café, almoço
   ou jantar) do Restaurante Universitário escolhido, com a marca do RU, as cores dela e um ícone
   para cada categoria de alimento. Fica 10 segundos na tela (os dois valores mudam na engrenagem).
+- **Próximos ônibus.** Um card com as próximas saídas de ônibus entre o Centro de Santa Maria e
+  o campus: *saindo da UFSM* e *indo para a UFSM*, cada um ligado separadamente na engrenagem.
 - **Previsão do tempo.** Com a cidade da TV configurada (Santa Maria, Frederico Westphalen,
   Palmeira das Missões ou Cachoeira do Sul), um ícone e a temperatura aparecem ao lado do relógio.
 - **Rádio UNIFM 107,9 ao vivo (opcional).** Um player discreto, na identidade da UNIFM, na
@@ -376,6 +378,27 @@ Os **avisos do site do RU** (RU fechado, horários especiais, pesquisas) podem e
 marque *RU - Restaurante Universitário* em *Órgãos suplementares*, logo abaixo. Como esses avisos
 quase nunca têm foto, entram com o fundo padrão do painel.
 
+### Ônibus da UFSM (Santa Maria)
+
+**Vem desligado.** Duas opções independentes: *saindo da UFSM* (campus → Centro) e *indo para a
+UFSM* (Centro → campus). Com as duas, o card tem duas colunas; com uma só, o card inteiro é dela.
+
+<img src="docs/onibus-tv.jpg" alt="Card dos próximos ônibus" width="700">
+
+- **Tempo do card na tela** (4 a 60 s, padrão 10), **a cada N notícias** (padrão 7) e **horários
+  por sentido** (3 a 5, padrão 4). Se o cardápio do RU cair no mesmo ponto, os ônibus vêm depois.
+- Em cada sentido, a próxima saída vem em destaque, com a hora, o trajeto (FV Faixa Velha, FN
+  Faixa Nova…) e quanto falta ("sai em 12 min"); embaixo, as seguintes. No rodapé, a próxima
+  saída das linhas Bombeiros e T. Neves, e um QR para a tabela completa.
+- Os horários vêm de [www.ufsm.br/onibus](https://www.ufsm.br/onibus): linha UFSM, com a tabela
+  de dias úteis, sábado ou domingo conforme o dia. São horários de **saída do ponto inicial** de
+  cada sentido, não de passagem em cada parada, e não há posição do ônibus em tempo real.
+- A tabela é lida de hora em hora e na virada do dia, e fica guardada no computador. Quando
+  acabam as saídas do dia, o card some até o dia seguinte.
+- Limites: em feriado no meio da semana o painel mostra a tabela de dia útil (ele não sabe dos
+  feriados). Na versão para navegador (arquivo .html aberto direto), o card não aparece, porque
+  o site não deixa outra página ler os horários; no aplicativo e no sistema próprio funciona.
+
 ### De onde vêm as notícias
 
 Cada site tem uma caixa para marcar e, ao lado, quantas matérias com foto dele entram no
@@ -596,7 +619,7 @@ O GitHub Actions gera os dois `.deb` e a ISO a cada versão publicada (job `sist
 2. Rode o script de publicação, na pasta do projeto:
 
    ```bash
-   npm run publicar -- 1.9.7     # ou: patch (1.9.6 → 1.9.7), minor (→ 1.10.0), major (→ 2.0.0)
+   npm run publicar -- 1.10.1    # ou: patch (1.10.0 → 1.10.1), minor (→ 1.11.0), major (→ 2.0.0)
    ```
 
    No Windows também dá para dar dois cliques em **`publicar.cmd`** (publica a versão que está
@@ -625,6 +648,7 @@ de `dist/` e o `navegador/destaques-ufsm.html`, com os mesmos nomes.
 
 | Versão | Novidades |
 |---|---|
+| **1.10.0** | **Próximos ônibus** entre o Centro e o campus de Santa Maria (www.ufsm.br/onibus): card com as próximas saídas, com "saindo da UFSM" e "indo para a UFSM" ligados separadamente na engrenagem. |
 | **1.9.6** | Sistema próprio: corrige o computador reiniciando em loop ao ligar (ISOs 1.9.4 e 1.9.5). O driver wl da Broadcom carregava junto com os drivers livres e os dois disputavam a placa de Wi-Fi; agora o wl não carrega sozinho nem ao ligar, só pelo botão "Tentar de novo" quando a placa Broadcom está sem rede. |
 | **1.9.5** | Sistema próprio: a engrenagem lia errado as placas de rede desconectadas ("Cabo (null)" e Wi-Fi sem conexão dado como inexistente) — agora mostra cada placa com o nome e deixa conectar no Wi-Fi. |
 | **1.9.4** | Sistema próprio: **Wi-Fi Broadcom** que o Linux não liga sozinho (BCM4312, BCM4313, BCM43224/43225/43227/43228, BCM4331 — comuns em notebooks de 2008 a 2014, como o Lenovo IdeaPad Z460) passa a funcionar com o driver wl, já na ISO; ao ligar (e no "Tentar de novo"), a placa Broadcom sem rede passa sozinha para esse driver. |

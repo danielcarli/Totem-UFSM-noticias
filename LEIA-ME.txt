@@ -53,6 +53,9 @@ CONFIGURAÇÕES
     ou Cachoeira do Sul): mostra a previsão do tempo (ícone e temperatura) ao
     lado do relógio. Dados do Open-Meteo (CC BY 4.0). Em branco, não aparece;
   - o tempo de cada notícia na tela, de 4 a 60 segundos (padrão 10);
+  - os próximos ônibus entre o Centro de Santa Maria e o campus (desligado):
+    marque "saindo da UFSM", "indo para a UFSM" ou os dois; o card mostra as
+    próximas saídas de cada sentido, com os horários de www.ufsm.br/onibus;
   - o cardápio do Restaurante Universitário (ligado, RU Campus I): escolha um ou
     mais RUs (Campus I, Campus II, HUSM, Ipê Amarelo, Frederico Westphalen,
     Palmeira das Missões, Cachoeira do Sul; com mais de um, os cards entram juntos), o tempo do card na tela (padrão 10 segundos) e

@@ -541,6 +541,47 @@ body.pausado .card[data-off="0"] .progresso i{animation-play-state:paused}
 .cardapio-corpo .nota{color:var(--texto-3);font-size:.92em;line-height:1.4}
 .cardapio-corpo .qr .caixa{width:clamp(84px,6.4vw,160px)}
 
+/* ---------- card dos próximos ônibus (verde-azulado: serviço de transporte) ---------- */
+.card.onibus{background:#06252d;border-color:rgba(127,227,223,.35)}
+.card.onibus .sem-foto{background:
+    radial-gradient(60% 50% at 0% 0%, rgba(26,178,175,.42), transparent 70%),
+    linear-gradient(165deg, #0e6f73 0%, #0a4a52 40%, #06252d 100%)}
+.card.onibus .legenda{background:linear-gradient(180deg, transparent, rgba(6,37,45,.92) 60%)}
+.card.onibus .midia.simbolo{height:60%}
+.card.onibus .midia.simbolo svg{width:auto;height:34%;max-height:24vmin;color:#fff}
+.card.onibus[data-off="0"] .midia.simbolo{opacity:0;transition:opacity .4s}
+.card.onibus .progresso i{background:linear-gradient(90deg,#1ab2af,#7fe3df)}
+.onibus-corpo{--bus:#7fe3df;--bus-fn:#ffc14d}
+.onibus-corpo .bus-topo{display:flex;align-items:center;gap:.9em;margin-bottom:1em}
+.onibus-corpo .bus-topo > svg{width:3.2em;height:3.2em;flex:none}
+.onibus-corpo .bus-topo .sub{margin-top:.15em;font-size:1.05em}
+.onibus-corpo .bus-dia{margin-left:auto;align-self:flex-start;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.9em;
+  padding:.35em .9em;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
+.onibus-corpo .bus-colunas{flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.4em;align-content:start}
+.onibus-corpo.um .bus-colunas{grid-template-columns:minmax(0,1fr)}
+.onibus-corpo .bus-col{min-width:0;display:flex;flex-direction:column}
+.onibus-corpo h4{display:flex;align-items:center;gap:.45em;font-size:1.6em;font-weight:800;line-height:1.1}
+.onibus-corpo h4 svg{width:1.1em;height:1.1em;flex:none;color:var(--bus)}
+.onibus-corpo .bus-col > small{color:var(--texto-3);font-size:.95em;margin:.15em 0 .7em 2.2em}
+.onibus-corpo .cod{font-style:normal;font-weight:800;font-size:.72em;letter-spacing:.04em;padding:.15em .55em;border-radius:.45em;
+  background:var(--bus);color:#062a2c;margin-right:.55em;flex:none}
+.onibus-corpo .cod.fn{background:var(--bus-fn);color:#3a2500}
+.onibus-corpo .bus-prox{display:flex;align-items:center;gap:1em;padding:.7em 1.1em;border-radius:1em;
+  background:rgba(255,255,255,.08);border:1px solid rgba(127,227,223,.35)}
+.onibus-corpo .bus-prox > b{font-size:3.5em;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.onibus-corpo .bus-prox > div{display:flex;flex-direction:column;gap:.3em;min-width:0}
+.onibus-corpo .bus-prox span{font-size:1.2em;font-weight:600;display:flex;align-items:center;white-space:nowrap}
+.onibus-corpo .bus-prox em{white-space:nowrap;font-style:normal;font-size:1.35em;font-weight:700;color:var(--bus)}
+.onibus-corpo .bus-prox.ja em{color:var(--bus-fn)}
+.onibus-corpo .bus-lista{list-style:none;margin-top:.5em}
+.onibus-corpo .bus-lista li{display:flex;align-items:center;padding:.5em 0;border-top:1px solid rgba(255,255,255,.12);min-width:0}
+.onibus-corpo .bus-lista b{font-size:1.75em;font-weight:700;font-variant-numeric:tabular-nums;width:3.1em;flex:none}
+.onibus-corpo .bus-lista span{flex:1;min-width:0;font-size:1.15em;color:var(--texto-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.onibus-corpo .bus-lista em{font-style:normal;color:var(--texto-3);white-space:nowrap;margin-left:.6em}
+.onibus-corpo.um .bus-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.4em}
+.onibus-corpo .bus-fim{margin-top:1em;font-size:1.3em;color:var(--texto-2)}
+.onibus-corpo .qr small{text-align:center}
+
 /* ---------- pílula inferior ---------- */
 .pilula{
   position:fixed;z-index:20;left:50%;bottom:3.4vh;transform:translateX(-50%);
@@ -639,6 +680,10 @@ body.pausado .card[data-off="0"] .progresso i{animation-play-state:paused}
 .vertical .cardapio-corpo .pratos li.principal{font-size:1.85em}
 .vertical .cardapio-corpo .qr .caixa{width:20vw}
 .vertical .cardapio-corpo .rodape-card{justify-content:space-between}
+.vertical .onibus-corpo .bus-colunas{grid-template-columns:minmax(0,1fr);gap:1.4em 0}
+.vertical .onibus-corpo.um .bus-lista{grid-template-columns:minmax(0,1fr)}
+.vertical .onibus-corpo .bus-prox > b{font-size:3.6em}
+.vertical .onibus-corpo .outras{display:none}
 
 .vertical .pilula{bottom:2vh;height:11vw;min-width:84vw;gap:2.4vw;padding:0 1.6vw}
 .vertical .pilula button{width:9vw;height:9vw}
@@ -845,6 +890,28 @@ body.pausado .card[data-off="0"] .progresso i{animation-play-state:paused}
           </div>
           <label class="opcao"><input type="checkbox" id="cfgRuAmanha"> Depois da última refeição do dia, mostrar o cardápio do dia seguinte</label>
           <p class="ajuda" id="cfgRuAjuda" style="margin:.5em 0 0">O cardápio vem do Portal do RU (portal.ufsm.br/ru). O card mostra a refeição do momento; em dia sem refeição, não aparece.</p>
+        </div>
+      </section>
+      <section>
+        <h3>Ônibus da UFSM (Santa Maria)</h3>
+        <label class="opcao"><input type="checkbox" id="cfgBusSaindo"> Mostrar os próximos ônibus <b>saindo da UFSM</b> (campus → Centro)</label>
+        <label class="opcao"><input type="checkbox" id="cfgBusIndo"> Mostrar os próximos ônibus <b>indo para a UFSM</b> (Centro → campus)</label>
+        <div class="ru-cfg" id="cfgBusCampos">
+          <div class="campos ru-tempos">
+            <label class="campo">Tempo do card na tela
+              <span class="com-unidade"><input type="number" id="cfgBusTempo" min="4" max="60" step="1" inputmode="numeric"><span>segundos</span></span>
+              <span class="ajuda">O padrão é 10.</span>
+            </label>
+            <label class="campo">Mostrar os ônibus
+              <span class="com-unidade"><span>a cada</span><input type="number" id="cfgBusCada" min="2" max="30" step="1" inputmode="numeric"><span>notícias</span></span>
+              <span class="ajuda">O padrão é a cada 7 notícias.</span>
+            </label>
+            <label class="campo">Horários por sentido
+              <span class="com-unidade"><input type="number" id="cfgBusQtd" min="3" max="5" step="1" inputmode="numeric"><span>saídas</span></span>
+              <span class="ajuda">De 3 a 5. O padrão é 4.</span>
+            </label>
+          </div>
+          <p class="ajuda" style="margin:.5em 0 0">Horários de www.ufsm.br/onibus (linha UFSM em destaque; Bombeiros e T. Neves no rodapé do card). São horários de saída do ponto inicial. Em feriado no meio da semana, o painel mostra a tabela de dia útil. Quando acabam os ônibus do dia, o card some.</p>
         </div>
       </section>
       <section>
@@ -1398,7 +1465,7 @@ function montaCards(){
   palco.querySelectorAll('.card').forEach(c => c.remove());
   itens.forEach((it, i) => {
     const c = document.createElement('article');
-    c.className = 'card teleporte' + (it.cardapio ? ' cardapio' : '');
+    c.className = 'card teleporte' + (it.cardapio ? ' cardapio' : it.onibus ? ' onibus' : '');
     c.dataset.i = i;
     c.style.setProperty('--cor', CONFIG.CORES[i % CONFIG.CORES.length]);
     if (it.cardapio){
@@ -1408,6 +1475,11 @@ function montaCards(){
       c.innerHTML = m ? htmlCardapio(m) : '';
       c.dataset.chave = chaveDoCardapio(m);
       c.style.setProperty('--rot', duracaoDoItem(it) + 'ms');   // barra de progresso no tempo do cardápio
+    } else if (it.onibus){
+      const m = onibusDoMomento();
+      c.innerHTML = m ? htmlOnibus(m) : '';
+      c.dataset.chave = m ? m.min + '|' + onibus.lido : '';
+      c.style.setProperty('--rot', duracaoDoItem(it) + 'ms');
     } else c.innerHTML = htmlCard(it, i, itens.length);
     c.classList.toggle('larga', (proporcaoImg.get(it.imagem) || 0) > 2.1);   // banners: imagem inteira
     c.addEventListener('click', () => { if (!acabouDeDeslizar && i !== atual) vaiPara(i); });
@@ -1417,6 +1489,7 @@ function montaCards(){
   $('#pontos').querySelectorAll('i').forEach(p => p.addEventListener('click', () => vaiPara(+p.dataset.i)));
   ajustaAreasDeImagem();
   palco.querySelectorAll('.card.cardapio').forEach(encaixaCardapio);
+  palco.querySelectorAll('.card.onibus').forEach(encaixaOnibus);
   posiciona(true);
   requestAnimationFrame(() => requestAnimationFrame(() =>
     palco.querySelectorAll('.card').forEach(c => c.classList.remove('teleporte'))));
@@ -1448,6 +1521,7 @@ function deslocamento(i){
 
 function posiciona(inicial){
   atualizaCardsDoCardapio();
+  atualizaCardsDoOnibus();
   palco.querySelectorAll('.card').forEach(c => {
     const novo = deslocamento(+c.dataset.i);
     const antigo = c.dataset.off;
@@ -1847,7 +1921,7 @@ async function completaOrigens(lista, ms){
 // as que não ficaram prontas a tempo entram no card depois
 async function completaOrigensAtrasadas(){
   for (const [i, it] of itens.entries()){
-    if (it.origem || it.video || it.cardapio) continue;
+    if (it.origem || it.video || it.cardapio || it.onibus) continue;
     try{
       it.origem = await origemDaMateria(it.link);
       const el = palco.querySelector(`.card[data-i="${i}"] .origem`);
@@ -2178,7 +2252,7 @@ function comCardapio(lista){
   return saida;
 }
 // tempo do card na tela: o cardápio tem o seu
-const duracaoDoItem = it => it && it.cardapio ? PAINEL.ru.tempo * 1000 : CONFIG.INTERVALO_MS;
+const duracaoDoItem = it => it && it.cardapio ? PAINEL.ru.tempo * 1000 : it && it.onibus ? PAINEL.onibus.tempo * 1000 : CONFIG.INTERVALO_MS;
 
 // redesenha os cards do cardápio que ficaram desatualizados (a refeição mudou com a hora)
 // a lista de pratos varia de tamanho: se não couber, a letra da lista diminui um pouco
@@ -2323,6 +2397,200 @@ async function carregaTempo(){
   mostraTempo();
 }
 
+/* ==================================================================
+   PRÓXIMOS ÔNIBUS — Santa Maria, Centro ⇄ campus da UFSM
+   Horários de www.ufsm.br/onibus (tabelas por linha, tipo de dia e sentido).
+   São horários de SAÍDA do ponto inicial de cada sentido, não de passagem nas paradas.
+   O card entra no carrossel a cada N notícias; "saindo da UFSM" e "indo para a UFSM"
+   são escolhidos separadamente na engrenagem.
+   ================================================================== */
+const ONIBUS_LINK = 'https://www.ufsm.br/onibus';
+const ONIBUS_API = 'https://www.ufsm.br/onibus-horarios';
+const CHAVE_ONIBUS = 'noticiasUFSM:onibus';
+const ONIBUS_PADRAO = { saindo: false, indo: false, tempo: 10, cada: 7, qtd: 4 };
+const BUS_QTD_MIN = 3, BUS_QTD_MAX = 5;
+// a linha principal enche as colunas; as outras aparecem resumidas no rodapé do card
+const LINHAS_ONIBUS = [
+  { id: 'ufsm',      linha: 'UFSM',           nome: 'Centro',    saindo: /^UFSM\b.*CENTRO/i,    indo: /^CENTRO\b.*UFSM/i },
+  { id: 'bombeiros', linha: 'UFSM BOMBEIROS', nome: 'Bombeiros', saindo: /^UFSM\b.*BOMBEIROS/i, indo: /^BOMBEIROS\b.*UFSM/i },
+  { id: 'tneves',    linha: 'T NEVES CAMPUS', nome: 'T. Neves',  saindo: /^CAMPUS\b.*NEVES/i,   indo: /NEVES\b.*CAMPUS/i },
+];
+const TIPO_DE_DIA = dia => { const s = diaDaSemana(dia); return s === 0 ? 'DOMINGOS E FERIADOS' : s === 6 ? 'SÁBADO' : 'DIAS ÚTEIS'; };
+const NOME_TIPO_DE_DIA = { 'DIAS ÚTEIS': 'Dias úteis', 'SÁBADO': 'Sábado', 'DOMINGOS E FERIADOS': 'Domingo' };
+function limpaOnibus(o){
+  o = o && typeof o === 'object' ? o : {};
+  const n = (v, min, max, pad) => { v = Math.round(Number(v)); return isFinite(v) && v ? Math.max(min, Math.min(max, v)) : pad; };
+  return { saindo: o.saindo === true, indo: o.indo === true,
+    tempo: n(o.tempo, RU_TEMPO_MIN, RU_TEMPO_MAX, ONIBUS_PADRAO.tempo),
+    cada: n(o.cada, RU_CADA_MIN, RU_CADA_MAX, ONIBUS_PADRAO.cada),
+    qtd: n(o.qtd, BUS_QTD_MIN, BUS_QTD_MAX, ONIBUS_PADRAO.qtd) };
+}
+const onibusAtivo = (o = PAINEL.onibus) => !!o && (o.saindo || o.indo);
+
+// "FV – FAIXA VELHA" → { cod: 'FV', desc: 'Faixa Velha' }
+const PEQUENAS = new Set(['via', 'e', 'de', 'do', 'da', 'dos', 'das', 'nos', 'nas', 'no', 'na', 'às', 'as']);
+const SIGLAS = new Set(['ufsm', 'cff', 'tn', 'jb', 'fx', 'vm', 'sm']);
+function tituloDeTrajeto(t){
+  return limpa(t).toLowerCase().split(' ').map((p, i) =>
+    SIGLAS.has(p) ? p.toUpperCase() : (i && PEQUENAS.has(p)) ? p : p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
+}
+function detalheDoOnibus(texto){
+  texto = limpa(decodifica(texto)).replace(/\s*[–-]\s*$/, '');
+  const partes = texto.split(/\s+[–-]\s+/);
+  const m = /^(B?F[VN]|CG|CA)\b/i.exec(partes[0] || '');
+  const desc = partes.length > 1 ? partes.slice(1).join(' – ') : (m ? '' : texto);
+  return { cod: m ? m[1].toUpperCase() : '', desc: tituloDeTrajeto(desc) };
+}
+// tabelas da página de horários: [{ sentido: 'CENTRO – UFSM', saidas: [{h, cod, desc}] }]
+function leHorariosDeOnibus(html){
+  return String(html || '').split(/<h4[^>]*>\s*SENTIDO:\s*/i).slice(1).map(p => {
+    const sentido = limpa(decodifica(p.split('</h4>')[0].replace(/<[^>]+>/g, ' ')));
+    const saidas = [], re = /<td[^>]*>\s*(\d{1,2}):(\d{2})\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/g;
+    let m;
+    while ((m = re.exec(p.split(/<h4/i)[0]))) saidas.push({ h: m[1].padStart(2, '0') + ':' + m[2], ...detalheDoOnibus(m[3].replace(/<[^>]+>/g, ' ')) });
+    saidas.sort((a, b) => a.h.localeCompare(b.h));
+    return { sentido, saidas };
+  });
+}
+
+let onibus = null;             // { dia, tipo, linhas: { id: { saindo: [...], indo: [...] } }, lido }
+let onibusNoCarrossel = false;
+async function carregaOnibus(){
+  if (!onibusAtivo()){ verificaOnibus(); return; }
+  const hoje = diaDe(new Date()), tipo = TIPO_DE_DIA(hoje);
+  if (!onibus){ try{ const g = JSON.parse(localStorage.getItem(CHAVE_ONIBUS) || 'null'); if (g && g.dia === hoje && g.linhas) onibus = g; }catch(e){} }
+  const linhas = {};
+  await Promise.all(LINHAS_ONIBUS.map(async l => {
+    try{
+      const url = `${ONIBUS_API}?linha=${encodeURIComponent(l.linha)}&dia=${encodeURIComponent(tipo)}`;
+      const r = await comTempoLimite(fetch(url, { cache: 'no-store', credentials: 'omit' }), 20000);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const tabelas = leHorariosDeOnibus(await r.text());
+      const doSentido = re => (tabelas.find(t => re.test(t.sentido)) || { saidas: [] }).saidas;
+      linhas[l.id] = { saindo: doSentido(l.saindo), indo: doSentido(l.indo) };
+    }catch(e){ console.warn(`[Destaques] não foi possível ler os horários de ônibus (${l.linha}):`, e); }
+  }));
+  // a linha principal precisa ter vindo; as outras são complemento
+  if (linhas.ufsm && (linhas.ufsm.saindo.length || linhas.ufsm.indo.length)){
+    onibus = { dia: hoje, tipo, linhas, lido: Date.now() };
+    try{ localStorage.setItem(CHAVE_ONIBUS, JSON.stringify(onibus)); }catch(e){}
+  }
+  verificaOnibus();
+}
+// o que o card mostra agora (null = não aparece)
+function onibusDoMomento(agora = new Date()){
+  const cfg = PAINEL.onibus;
+  if (!onibusAtivo(cfg) || !onibus || onibus.dia !== diaDe(agora)) return null;
+  const min = minutoDe(agora);
+  const proximas = (id, s, n) => ((onibus.linhas[id] || {})[s] || []).filter(x => minutos(x.h) >= min).slice(0, n);
+  const sentidos = ['saindo', 'indo'].filter(s => cfg[s]);
+  const um = sentidos.length === 1;
+  const colunas = sentidos.map(s => ({ s, saidas: proximas('ufsm', s, um ? cfg.qtd * 2 - 1 : cfg.qtd) }));
+  if (!colunas.some(c => c.saidas.length)) return null;       // acabaram os ônibus do dia
+  const outras = [];
+  for (const l of LINHAS_ONIBUS.slice(1)) for (const s of sentidos){
+    const p = proximas(l.id, s, 1)[0];
+    if (p) outras.push({ rotulo: s === 'saindo' ? `UFSM → ${l.nome}` : `${l.nome} → UFSM`, h: p.h });
+  }
+  return { colunas, outras, min, tipo: onibus.tipo, um };
+}
+const faltaPara = (h, min) => { const d = minutos(h) - min; return d <= 0 ? 'saindo agora' : d < 60 ? `${d} min` : `${Math.floor(d / 60)} h ${String(d % 60).padStart(2, '0')}`; };
+const SVG_ONIBUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M8 18v2.5M16 18v2.5"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg>';
+const SVG_SETA = { saindo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
+                   indo:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>' };
+const TEXTO_SENTIDO = { saindo: ['Saindo da UFSM', 'Saída do campus · linha UFSM'], indo: ['Indo para a UFSM', 'Saída do Centro · linha UFSM'] };
+function htmlOnibus(m){
+  const cod = c => c ? `<i class="cod${/N$/.test(c) ? ' fn' : ''}">${esc(c)}</i>` : '';
+  const colunas = m.colunas.map(c => {
+    const [titulo, sub] = TEXTO_SENTIDO[c.s], p = c.saidas[0];
+    const falta = p ? faltaPara(p.h, m.min) : '';
+    return `<section class="bus-col">
+      <h4>${SVG_SETA[c.s]}<span>${titulo}</span></h4><small>${sub}</small>
+      ${p ? `<div class="bus-prox${minutos(p.h) - m.min <= 5 ? ' ja' : ''}"><b>${p.h}</b><div><span>${cod(p.cod)}${esc(p.desc || 'Linha UFSM')}</span><em>${falta === 'saindo agora' ? falta : 'sai em ' + falta}</em></div></div>
+      <ul class="bus-lista">${c.saidas.slice(1).map(x => `<li><b>${x.h}</b>${cod(x.cod)}<span>${esc(x.desc)}</span><em>${faltaPara(x.h, m.min)}</em></li>`).join('')}</ul>`
+          : '<p class="bus-fim">Sem mais saídas hoje.</p>'}
+    </section>`;
+  }).join('');
+  const qr = qrDataURL(linkDoQR(ONIBUS_LINK));
+  return `
+    <div class="sem-foto"></div><div class="midia simbolo">${SVG_ONIBUS}</div>
+    <div class="legenda"><h3>Próximos ônibus</h3><span>Centro ⇄ campus da UFSM</span></div>
+    <div class="cardapio-corpo onibus-corpo${m.um ? ' um' : ''}">
+      <div class="bus-topo">${SVG_ONIBUS}
+        <div><h2>Próximos ônibus</h2><p class="sub">Santa Maria · Centro ⇄ campus da UFSM</p></div>
+        <span class="bus-dia">${esc(NOME_TIPO_DE_DIA[m.tipo] || m.tipo)}</span>
+      </div>
+      <div class="bus-colunas">${colunas}</div>
+      <div class="rodape-card">
+        <div class="info">
+          ${m.outras.length ? `<div class="outras">${m.outras.map(o => `<span><b>${esc(o.rotulo)}</b> ${o.h}</span>`).join('')}</div>` : ''}
+          <p class="nota">Horário de saída do ponto inicial de cada sentido · sujeito a alterações · ufsm.br/onibus</p>
+        </div>
+        ${qr ? `<div class="qr"><div class="caixa"><img src="${qr}" alt="QR code dos horários de ônibus"></div><small>Todos os horários</small></div>` : ''}
+      </div>
+    </div>
+    <div class="sombra"></div>
+    <div class="progresso"><i></i></div>`;
+}
+const ITEM_ONIBUS = { onibus: true, link: ONIBUS_LINK, titulo: 'Próximos ônibus' };
+// intercala o card dos ônibus: depois de cada N notícias (e depois dos cards do cardápio, se caírem juntos)
+function comOnibus(lista){
+  onibusNoCarrossel = !!onibusDoMomento();
+  if (!onibusNoCarrossel || !lista.length) return lista;
+  const cada = PAINEL.onibus.cada, saida = [];
+  let n = 0, pendente = false, entrou = false;
+  lista.forEach((it, i) => {
+    saida.push(it);
+    if (!it.cardapio && ++n % cada === 0) pendente = true;
+    const prox = lista[i + 1];
+    if (pendente && !(prox && prox.cardapio)){ saida.push(ITEM_ONIBUS); pendente = false; entrou = true; }
+  });
+  if (!entrou) saida.push(ITEM_ONIBUS);
+  return saida;
+}
+// se as listas não couberem (totem, muitas saídas), saem as últimas linhas da lista mais longa
+function encaixaOnibus(card){
+  const col = card.querySelector('.bus-colunas');
+  if (!col) return;
+  for (let k = 0; k < 12 && col.scrollHeight > col.clientHeight + 2; k++){
+    const listas = [...col.querySelectorAll('.bus-lista')].filter(l => l.children.length).sort((a, b) => b.children.length - a.children.length);
+    if (!listas.length) break;
+    listas[0].lastElementChild.remove();
+  }
+}
+addEventListener('resize', () => requestAnimationFrame(() => palco.querySelectorAll('.card.onibus').forEach(c => { delete c.dataset.chave; })));
+// os minutos que faltam mudam o tempo todo: o card é redesenhado sempre que não está em foco
+function atualizaCardsDoOnibus(){
+  const m = onibusDoMomento();
+  palco.querySelectorAll('.card.onibus').forEach(c => {
+    c.style.setProperty('--rot', PAINEL.onibus.tempo * 1000 + 'ms');
+    const chave = m ? m.min + '|' + onibus.lido : '';
+    if (!m || c.dataset.chave === chave || c.dataset.off === '0') return;
+    const off = c.dataset.off;
+    c.innerHTML = htmlOnibus(m);
+    c.dataset.chave = chave;
+    if (off !== undefined) c.dataset.off = off;
+    encaixaOnibus(c);
+  });
+}
+// a cada minuto: virou o dia (lê a tabela do dia novo), o card entra ou sai, os minutos andam
+function verificaOnibus(){
+  if (onibusAtivo() && (!onibus || onibus.dia !== diaDe(new Date())) && !verificaOnibus.lendo){
+    verificaOnibus.lendo = true;
+    carregaOnibus().finally(() => { verificaOnibus.lendo = false; });
+    return;
+  }
+  if (!!onibusDoMomento() !== onibusNoCarrossel) recompoe();
+  else atualizaCardsDoOnibus();
+}
+function preencheOnibus(o){
+  o = limpaOnibus(o);
+  $('#cfgBusSaindo').checked = o.saindo; $('#cfgBusIndo').checked = o.indo;
+  $('#cfgBusTempo').value = o.tempo; $('#cfgBusCada').value = o.cada; $('#cfgBusQtd').value = o.qtd;
+  atualizaCamposOnibus();
+}
+function atualizaCamposOnibus(){ $('#cfgBusCampos').hidden = !($('#cfgBusSaindo').checked || $('#cfgBusIndo').checked); totalConfig(); }
+
 const rotuloDaFonte = f => f.sigla ? `${f.sigla} - ${f.nome}` : f.nome;
 const QTD_PADRAO_PORTAL = 12, QTD_PADRAO_SITE = 5, QTD_MAXIMA = 30;
 const CHAVE_CONFIG = 'noticiasUFSM:config';
@@ -2352,12 +2620,12 @@ function limpaRu(r){
     amanha: r.amanha !== false,
   };
 }
-function configPadrao(){ return { tv: '', cidade: '', intervalo: INTERVALO_PADRAO, radio: { ...RADIO_PADRAO }, ru: { ...RU_PADRAO }, fontes: { portal: { ativo: true, qtd: QTD_PADRAO_PORTAL } } }; }
+function configPadrao(){ return { tv: '', cidade: '', intervalo: INTERVALO_PADRAO, radio: { ...RADIO_PADRAO }, ru: { ...RU_PADRAO }, onibus: { ...ONIBUS_PADRAO }, fontes: { portal: { ativo: true, qtd: QTD_PADRAO_PORTAL } } }; }
 function configSalva(){
   try{
     const c = JSON.parse(localStorage.getItem(CHAVE_CONFIG) || 'null');
     if (c && c.fontes && typeof c.fontes === 'object')
-      return { tv: String(c.tv || ''), cidade: limpaCidade(c.cidade), intervalo: limitaIntervalo(c.intervalo), radio: limpaRadio(c.radio), ru: limpaRu(c.ru), fontes: c.fontes };
+      return { tv: String(c.tv || ''), cidade: limpaCidade(c.cidade), intervalo: limitaIntervalo(c.intervalo), radio: limpaRadio(c.radio), ru: limpaRu(c.ru), onibus: limpaOnibus(c.onibus), fontes: c.fontes };
   }catch(e){}
   return configPadrao();
 }
@@ -2552,17 +2820,18 @@ function aplica(novos){
 // monta o carrossel: as notícias com o card do cardápio intercalado
 function recompoe(){
   if (!noticias.length) return;
-  const lista = comCardapio(noticias);
-  const nova = lista.map(i => i.cardapio ? 'RU' + i.ruId : i.link + '|' + i.titulo + '|' + (i.imagem || '')).join('§');
+  const lista = comOnibus(comCardapio(noticias));
+  const nova = lista.map(i => i.cardapio ? 'RU' + i.ruId : i.onibus ? 'BUS' : i.link + '|' + i.titulo + '|' + (i.imagem || '')).join('§');
   if (nova === assinatura) return;           // nada mudou
   const itemAtual = itens[atual];
-  const linkAtual = itemAtual && !itemAtual.cardapio ? itemAtual.link : null;
+  const servico = itemAtual && (itemAtual.cardapio || itemAtual.onibus);
+  const linkAtual = itemAtual && !servico ? itemAtual.link : null;
   const primeira = !itens.length;
   assinatura = nova;
 
   const troca = () => {
     itens = lista;
-    const idx = itemAtual && itemAtual.cardapio ? itens.indexOf(itemAtual) : itens.findIndex(i => i.link === linkAtual);
+    const idx = servico ? itens.indexOf(itemAtual) : itens.findIndex(i => i.link === linkAtual);
     atual = idx >= 0 ? idx : 0;
     montaCards();
     aviso(false);
@@ -2576,7 +2845,7 @@ function recompoe(){
 /* Destaque sem foto: usa a imagem destacada da matéria (pela API) */
 async function completaImagensFaltantes(){
   if (!CONFIG.BUSCAR_IMAGEM_DESTACADA) return;
-  for (const it of itens.filter(i => !i.imagem && !i.cardapio && !i.semFoto).slice(0, 6)){
+  for (const it of itens.filter(i => !i.imagem && !i.cardapio && !i.onibus && !i.semFoto).slice(0, 6)){
     try{
       const src = await resolveImagem(await imagemDestacada(it.link));
       if (!src) continue;
@@ -3003,7 +3272,9 @@ function leFormulario(){
   const c = { tv: $('#cfgTv').value.trim(), cidade: limpaCidade($('#cfgCidade').value), intervalo, fontes: {},
     radio: limpaRadio({ ativo: $('#cfgRadio').checked, auto: $('#cfgRadioAuto').checked, volume: $('#cfgRadioVolume').value }),
     ru: limpaRu({ ativo: $('#cfgRu').checked, ids: $$('#cfgRuLista input:checked').map(i => i.value), tempo: $('#cfgRuTempo').value,
-                  cada: $('#cfgRuCada').value, amanha: $('#cfgRuAmanha').checked }) };
+                  cada: $('#cfgRuCada').value, amanha: $('#cfgRuAmanha').checked }),
+    onibus: limpaOnibus({ saindo: $('#cfgBusSaindo').checked, indo: $('#cfgBusIndo').checked, tempo: $('#cfgBusTempo').value,
+                          cada: $('#cfgBusCada').value, qtd: $('#cfgBusQtd').value }) };
   $('#cfgFontes').querySelectorAll('.fonte').forEach(el => {
     const ativo = el.querySelector('input[type=checkbox]').checked;
     const qtd = Math.max(1, Math.min(QTD_MAXIMA, parseInt(el.querySelector('input[type=number]').value) || 1));
@@ -3025,6 +3296,8 @@ function totalConfig(){
       (comRu ? ` · cardápio do ${esc(nomeRu)}` : ru.ativo ? ' · <b>marque pelo menos um RU</b>' : '') +
       `<small>${seg} s por notícia${comRu ? ` · cardápio ${ru.tempo} s a cada ${ru.cada} notícias${ru.ids.length > 1 ? ` (os ${ru.ids.length} RUs juntos)` : ''}` : ''} · uma volta completa leva cerca de ${Math.max(1, Math.round((total * seg + nRu * ru.tempo) / 60))} min.</small>`
     : '<b>Marque pelo menos um site.</b>';
+  const bus = c.onibus, pq = $('#cfgTotal small');
+  if (onibusAtivo(bus) && pq) pq.append(` Ônibus (${[bus.saindo && 'saindo da UFSM', bus.indo && 'indo para a UFSM'].filter(Boolean).join(' e ')}): ${bus.tempo} s a cada ${bus.cada} notícias.`);
   return ativas.length;
 }
 async function abreConfig(){
@@ -3039,6 +3312,7 @@ async function abreConfig(){
     CIDADES.map(x => `<option value="${x.id}"${x.id === c.cidade ? ' selected' : ''}>${esc(x.nome)}</option>`).join('');
   preencheRadio(c.radio);
   preencheRu(c.ru);
+  preencheOnibus(c.onibus);
   preparaSistema();
   // --intervalo na linha de comando vale por cima da tela de configurações
   const porOpcao = parseFloat(params.get('intervalo')) > 0;
@@ -3085,11 +3359,12 @@ async function salvaConfig(){
     const n = parseInt($('#cfgMonitor').value);
     try{ await appDesktop.usarMonitor(n); }catch(e){}
   }
-  const ruAntes = JSON.stringify(PAINEL.ru), cidadeAntes = PAINEL.cidade;
+  const ruAntes = JSON.stringify(PAINEL.ru), cidadeAntes = PAINEL.cidade, busAntes = JSON.stringify(PAINEL.onibus);
   PAINEL = configEfetiva();
   if (PAINEL.cidade !== cidadeAntes) carregaTempo();
   aplicaIntervalo();
   if (JSON.stringify(PAINEL.ru) !== ruAntes) carregaCardapio();
+  if (JSON.stringify(PAINEL.onibus) !== busAntes) carregaOnibus();
   fechaConfig();
   aplicaRadio(true);
   try{ localStorage.removeItem('noticiasUFSM:v3'); }catch(e){}
@@ -3104,14 +3379,18 @@ $('#cfgPadrao').addEventListener('click', () => {
   $('#cfgCidade').value = '';
   preencheRadio(RADIO_PADRAO);
   preencheRu(RU_PADRAO);
+  preencheOnibus(ONIBUS_PADRAO);
   if (!$('#cfgIntervalo').disabled) $('#cfgIntervalo').value = INTERVALO_PADRAO;
   desenhaFontes(configPadrao());
 });
 $('#cfgIntervalo').addEventListener('input', totalConfig);
 $('#cfgIntervalo').addEventListener('change', () => { $('#cfgIntervalo').value = limitaIntervalo($('#cfgIntervalo').value); totalConfig(); });
 $('#cfgRu').addEventListener('change', atualizaCamposRu);
+$('#cfgBusSaindo').addEventListener('change', atualizaCamposOnibus);
+$('#cfgBusIndo').addEventListener('change', atualizaCamposOnibus);
 $('#cfgRuAmanha').addEventListener('change', totalConfig);
-for (const [sel, min, max] of [['#cfgRuTempo', RU_TEMPO_MIN, RU_TEMPO_MAX], ['#cfgRuCada', RU_CADA_MIN, RU_CADA_MAX]]){
+for (const [sel, min, max] of [['#cfgRuTempo', RU_TEMPO_MIN, RU_TEMPO_MAX], ['#cfgRuCada', RU_CADA_MIN, RU_CADA_MAX],
+    ['#cfgBusTempo', RU_TEMPO_MIN, RU_TEMPO_MAX], ['#cfgBusCada', RU_CADA_MIN, RU_CADA_MAX], ['#cfgBusQtd', BUS_QTD_MIN, BUS_QTD_MAX]]){
   $(sel).addEventListener('input', totalConfig);
   $(sel).addEventListener('change', () => { $(sel).value = Math.max(min, Math.min(max, Math.round(Number($(sel).value)) || min)); totalConfig(); });
 }
@@ -3321,13 +3600,17 @@ aplicaRadio();
 mantemTelaAcesa();
 agendaRecargaDiaria();
 document.body.classList.add('idle');
-setInterval(verificaCardapio, 60000);           // a refeição do momento muda com a hora
+setInterval(verificaCardapio, 60000);
+setInterval(verificaOnibus, 60000);              // os minutos que faltam para cada ônibus
+           // a refeição do momento muda com a hora
 carregaTempo(); setInterval(carregaTempo, TEMPO_A_CADA_MS);   // previsão do tempo: a cada 30 min
 window.addEventListener('load', () => {
   carregaCardapio();
+  carregaOnibus();
   carrega();
   setInterval(carrega, CONFIG.ATUALIZACAO_MS);   // relê a página principal a cada 15 minutos
   setInterval(carregaCardapio, CONFIG.ATUALIZACAO_MS);
+  setInterval(carregaOnibus, 60 * 60 * 1000);    // a tabela de horários muda pouco: uma vez por hora
 });
 </script>
 
