@@ -1,6 +1,8 @@
 #!/bin/bash
 # Destaques UFSM – Sistema: placa de Wi-Fi Broadcom ligada mas sem interface de rede
 # (driver livre sem firmware, ex.: BCM4312, BCM43227, BCM4331) → passa a placa para o driver wl.
+# Só roda a pedido (botão "Tentar de novo" da engrenagem), nunca ao ligar: trocar de driver com o
+# sistema subindo travava o computador.
 . /usr/lib/destaques/comum.sh 2>/dev/null || registra(){ :; }
 
 modinfo wl >/dev/null 2>&1 || exit 0        # imagem sem o wl: nada a fazer
@@ -23,8 +25,10 @@ for dev in /sys/bus/pci/devices/*; do
   slot=$(basename "$dev")
   atual=$(basename "$(readlink "$dev/driver" 2>/dev/null)" 2>/dev/null || true)
   [ "$atual" = wl ] && continue
+  registra "wifi: passando a placa Broadcom $slot para o driver wl (antes: ${atual:-nenhum})"; sync
+  [ -n "$atual" ] && { echo "$slot" > "$dev/driver/unbind" 2>/dev/null; sleep 1; }
+  modprobe -r brcmsmac 2>/dev/null || true
   modprobe wl 2>/dev/null || { registra "wifi: não foi possível carregar o wl para $slot"; continue; }
-  [ -n "$atual" ] && echo "$slot" > "$dev/driver/unbind" 2>/dev/null
   echo wl > "$dev/driver_override" 2>/dev/null
   echo "$slot" > /sys/bus/pci/drivers_probe 2>/dev/null
   sleep 2
